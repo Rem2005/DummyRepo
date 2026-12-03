@@ -1,0 +1,66 @@
+{
+  "destinations": [
+    { "id": "district-court", "label": "District Court" },
+    { "id": "swargate", "label": "Swargate" },
+    { "id": "ramwadi", "label": "Ramwadi" },
+    { "id": "maan-hinjewadi", "label": "Maan (Hinjewadi)" }
+  ],
+  "routes": {
+    "district-court": {
+      "standard": [
+        "Enter District Court station and follow the signs for the Purple Line platforms.",
+        "Go up one level on the escalator, then turn right at the blue sign.",
+        "Walk past the ticket counters and take the stairs down one level to the platforms.",
+        "Platform 1 is your train towards Swargate."
+      ],
+      "liftFirst": [
+        "Enter District Court station and follow the signs for the Purple Line platforms.",
+        "Take the lift beside the ticket counters up one level.",
+        "Turn right at the blue sign and follow the flat corridor.",
+        "Take the lift down one level to the platforms. Platform 1 goes towards Swargate."
+      ]
+    },
+    "swargate": {
+      "standard": [
+        "At District Court, follow the signs for the Purple Line towards Swargate.",
+        "Board the train on Platform 1 and ride to Swargate.",
+        "Get off and follow the Exit signs up one level.",
+        "Take the escalator to the street. The exit is on your left."
+      ],
+      "liftFirst": [
+        "At District Court, follow the signs for the Purple Line towards Swargate.",
+        "Board the train on Platform 1 and ride to Swargate.",
+        "Get off and take the lift beside the help desk up one level.",
+        "Follow the flat passage to the street exit on your left."
+      ]
+    },
+    "ramwadi": {
+      "standard": [
+        "At District Court, follow the signs for the Aqua Line towards Ramwadi.",
+        "Go down one level on the escalator to the Aqua Line platforms.",
+        "Board the train on Platform 2 and ride to Ramwadi.",
+        "At Ramwadi, follow the Exit signs up one level to the street."
+      ],
+      "liftFirst": [
+        "At District Court, follow the signs for the Aqua Line towards Ramwadi.",
+        "Take the lift near the information desk down one level to the Aqua Line platforms.",
+        "Board the train on Platform 2 and ride to Ramwadi.",
+        "At Ramwadi, take the lift up one level to the street exit."
+      ]
+    },
+    "maan-hinjewadi": {
+      "standard": [
+        "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).",
+        "Cross the connecting bridge on the same level, then go down one level to the Pink Line platforms.",
+        "Board the train on Platform 1 and ride to Maan (Hinjewadi).",
+        "At Maan, follow the Exit signs up one level to the street."
+      ],
+      "liftFirst": [
+        "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).",
+        "Cross the flat connecting bridge, then take the lift down one level to the Pink Line platforms.",
+        "Board the train on Platform 1 and ride to Maan (Hinjewadi).",
+        "At Maan, take the lift up one level to the street exit."
+      ]
+    }
+  }
+}
