@@ -184,11 +184,11 @@ function App() {
             aria-label={s.liftFirst}
             aria-checked={liftFirst}
             onClick={toggleLiftFirst}
-            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-surface ${liftFirst ? 'bg-brand' : 'bg-slate-300'}`}
+            className={`relative h-8 w-14 shrink-0 overflow-hidden rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-surface ${liftFirst ? 'bg-brand' : 'bg-slate-300'}`}
           >
             <span
               aria-hidden="true"
-              className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${liftFirst ? 'translate-x-7' : 'translate-x-1'}`}
+              className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${liftFirst ? 'translate-x-6' : 'translate-x-0'}`}
             />
           </button>
         </section>
