@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -12,7 +12,7 @@ body {
 
 .floor-map path[id^='path-'] {
   fill: none;
-  stroke: #475569;
+  stroke: #94a3b8;
   stroke-width: 10;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -20,9 +20,9 @@ body {
 }
 
 .floor-map path.active {
-  stroke: #4ade80;
+  stroke: #10b981;
   stroke-width: 14;
-  filter: drop-shadow(0 0 6px #4ade80);
+  filter: drop-shadow(0 0 6px #10b981);
   animation: metromap-pulse 1.2s ease-in-out infinite;
 }
 

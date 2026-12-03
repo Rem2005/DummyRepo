@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import stationData from './data/stations.json';
 import CameraModal from './components/CameraModal';
 import MapViewer from './components/MapViewer';
 import VoiceButton from './components/VoiceButton';
 import {
   labelFor,
+  landmarkLabel,
+  landmarkLine,
   loadSavedRoute,
   localNavigate,
   mapStepsFor,
@@ -14,6 +16,7 @@ import {
   type Language,
   type NavigationResponse,
 } from './utils/offline';
+import { strings } from './utils/i18n';
 
 function App() {
   const [destination, setDestination] = useState(stationData.destinations[0].id);
@@ -29,6 +32,8 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
+  const requestId = useRef(0);
+  const s = strings(language);
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -51,31 +56,57 @@ function App() {
     setActiveStep(0);
     setSelectedLevel(steps[0]?.level ?? 'G');
     setSource(from);
-    // Keep the map steps alongside the response; they drive pins and floor tabs.
     setMapSteps(steps);
   };
 
-  const runNavigation = async (imageBase64?: string, query?: string) => {
+  const runNavigation = async (imageBase64?: string, query?: string, override?: { liftFirst?: boolean; language?: Language }) => {
+    const lift = override?.liftFirst ?? liftFirst;
+    const lang = override?.language ?? language;
+    const id = ++requestId.current;
     setBusy(true);
     const result = await requestRoute({
       destination,
-      liftFirst,
-      language,
+      liftFirst: lift,
+      language: lang,
       ...(imageBase64 ? { imageBase64 } : {}),
       ...(query ? { query } : {}),
     }, landmarkId);
-    applyRoute(result.route, result.source);
+    if (id !== requestId.current) return;
     setBusy(false);
+    applyRoute(result.route, result.source, mapStepsFor(landmarkId, destination, lift));
+  };
+
+  // Toggle and language changes must recalculate the displayed route immediately,
+  // even offline, then refresh from the API when possible.
+  const refreshRouteLocally = (lift: boolean, lang: Language) => {
+    const result = localNavigate(landmarkId, destination, lift, lang);
+    saveRoute(result);
+    applyRoute(result, 'offline', mapStepsFor(landmarkId, destination, lift));
+  };
+
+  const toggleLiftFirst = () => {
+    const next = !liftFirst;
+    setLiftFirst(next);
+    if (!route) return;
+    refreshRouteLocally(next, language);
+    if (navigator.onLine) void runNavigation(undefined, `I want to go to ${labelFor(destination, language)}.`, { liftFirst: next });
+  };
+
+  const changeLanguage = (next: Language) => {
+    setLanguage(next);
+    if (!route) return;
+    refreshRouteLocally(liftFirst, next);
+    if (navigator.onLine) void runNavigation(undefined, `I want to go to ${labelFor(destination, next)}.`, { language: next });
   };
 
   const showRoute = () => {
-    const location = quickPickOptions.find((item) => item.id === landmarkId)?.label ?? 'the station';
-    void runNavigation(undefined, `I am at ${location} and want to go to ${labelFor(destination)}.`);
+    const location = landmarkLabel(landmarkId, language);
+    void runNavigation(undefined, `I am at ${location} and want to go to ${labelFor(destination, language)}.`);
   };
 
   const pickLocation = (id: string) => {
     setLandmarkId(id);
-    const result = localNavigate(id, destination, liftFirst);
+    const result = localNavigate(id, destination, liftFirst, language);
     saveRoute(result);
     applyRoute(result, 'offline', mapStepsFor(id, destination, liftFirst));
   };
@@ -91,87 +122,98 @@ function App() {
     if (step) setSelectedLevel(step.level);
   };
 
+  const lineColors: Record<string, string> = { purple: 'bg-brand', aqua: 'bg-aqua', neutral: 'bg-slate-400' };
+
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
+    <main className="min-h-screen bg-surface text-ink">
       <div className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-6 px-5 py-10">
         <header>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h1 className="text-4xl font-extrabold tracking-tight text-yellow-300">MetroMap</h1>
-              <p className="mt-1 text-base text-slate-300">Pune Metro Indoor Wayfinding</p>
+              <h1 className="text-4xl font-extrabold tracking-tight text-brand">MetroMap</h1>
+              <p className="mt-1 text-base font-medium text-slate-600">{s.subtitle}</p>
             </div>
-            <span className={`mt-1 rounded-full px-3 py-1 text-xs font-bold ${online ? 'bg-green-400 text-slate-950' : 'bg-amber-300 text-slate-950'}`}>
-              {online ? 'Online' : 'Offline'}
+            <span className={`mt-1 rounded-full px-3 py-1 text-xs font-bold text-white ${online ? 'bg-route' : 'bg-slate-500'}`}>
+              {online ? s.online : s.offline}
             </span>
           </div>
         </header>
 
-        <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5">
-          <label htmlFor="destination" className="block text-lg font-semibold">
-            Where do you want to go?
+        <section className="rounded-2xl border border-edge bg-card p-5 shadow-sm">
+          <label htmlFor="destination" className="block text-lg font-semibold text-ink">
+            {s.destinationLabel}
           </label>
           <select
             id="destination"
             value={destination}
             onChange={(event) => setDestination(event.target.value)}
-            className="mt-3 w-full rounded-xl border border-slate-500 bg-slate-800 px-4 py-3 text-lg font-medium text-white focus:border-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+            className="mt-3 w-full rounded-xl border border-edge bg-surface px-4 py-3 text-lg font-medium text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
           >
             {stationData.destinations.map((item) => (
-              <option key={item.id} value={item.id}>{item.label}</option>
+              <option key={item.id} value={item.id}>{labelFor(item.id, language)}</option>
             ))}
           </select>
-          <label htmlFor="language" className="mt-4 block text-sm font-semibold text-slate-300">
-            Language
+          <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
+            <span className="rounded-full bg-brand/10 px-2 py-1 text-brand">● {s.purpleLine}</span>
+            <span className="rounded-full bg-aqua/10 px-2 py-1 text-aqua">● {s.aquaLine}</span>
+            <span className="rounded-full bg-pinkline/10 px-2 py-1 text-pinkline">● {s.pinkLine}</span>
+          </div>
+          <label htmlFor="language" className="mt-4 block text-sm font-semibold text-slate-600">
+            {s.languageLabel}
           </label>
           <select
             id="language"
             value={language}
-            onChange={(event) => setLanguage(event.target.value as Language)}
-            className="mt-2 w-full rounded-xl border border-slate-500 bg-slate-800 px-4 py-3 text-base text-white focus:border-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+            onChange={(event) => changeLanguage(event.target.value as Language)}
+            className="mt-2 w-full rounded-xl border border-edge bg-surface px-4 py-3 text-base font-medium text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
           >
-            <option value="en">English</option>
-            <option value="mr">Marathi</option>
-            <option value="hi">Hindi</option>
+            <option value="en">{s.languageEnglish}</option>
+            <option value="mr">{s.languageMarathi}</option>
+            <option value="hi">{s.languageHindi}</option>
           </select>
         </section>
 
-        <section className="flex items-center justify-between gap-4 rounded-2xl border border-slate-700 bg-slate-900 p-5">
+        <section className="flex items-center justify-between gap-4 rounded-2xl border border-edge bg-card p-5 shadow-sm">
           <div>
-            <p className="text-lg font-semibold">Lift-First Mode</p>
-            <p className="mt-1 text-sm text-slate-300">Use lifts instead of stairs or escalators.</p>
+            <p className="text-lg font-semibold text-ink">{s.liftFirst}</p>
+            <p className="mt-1 text-sm text-slate-600">{s.liftFirstHint}</p>
           </div>
           <button
             type="button"
             role="switch"
-            aria-label="Lift-First Mode"
+            aria-label={s.liftFirst}
             aria-checked={liftFirst}
-            onClick={() => setLiftFirst((value) => !value)}
-            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:ring-offset-2 focus:ring-offset-slate-950 ${liftFirst ? 'bg-yellow-300' : 'bg-slate-600'}`}
+            onClick={toggleLiftFirst}
+            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-surface ${liftFirst ? 'bg-brand' : 'bg-slate-300'}`}
           >
             <span
               aria-hidden="true"
-              className={`absolute top-1 h-6 w-6 rounded-full transition-transform ${liftFirst ? 'translate-x-7 bg-slate-950' : 'translate-x-1 bg-white'}`}
+              className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${liftFirst ? 'translate-x-7' : 'translate-x-1'}`}
             />
           </button>
         </section>
 
-        <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5">
-          <h2 className="text-lg font-semibold">What&apos;s in front of you?</h2>
-          <p className="mt-1 text-sm text-slate-300">Tap to drop your pin — works with zero signal.</p>
+        <section className="rounded-2xl border border-edge bg-card p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-ink">{s.inFront}</h2>
+          <p className="mt-1 text-sm text-slate-600">{s.inFrontHint}</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            {quickPickOptions.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => pickLocation(item.id)}
-                aria-pressed={landmarkId === item.id}
-                className={`rounded-xl px-3 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-yellow-300 ${
-                  landmarkId === item.id ? 'bg-yellow-300 text-slate-950' : 'bg-slate-800 text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            {quickPickOptions.map((item) => {
+              const active = landmarkId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => pickLocation(item.id)}
+                  aria-pressed={active}
+                  className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand ${
+                    active ? 'border-brand bg-brand text-white' : 'border-edge bg-surface text-ink'
+                  }`}
+                >
+                  <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${active ? 'bg-white' : lineColors[landmarkLine(item.id)] ?? 'bg-slate-400'}`} />
+                  {landmarkLabel(item.id, language)}
+                </button>
+              );
+            })}
           </div>
         </section>
 
@@ -180,17 +222,17 @@ function App() {
             type="button"
             onClick={showRoute}
             disabled={busy}
-            className="rounded-2xl bg-yellow-300 px-5 py-4 text-lg font-extrabold text-slate-950 focus:outline-none focus:ring-4 focus:ring-yellow-300/50 disabled:opacity-50"
+            className="rounded-2xl bg-brand px-5 py-4 text-lg font-extrabold text-white shadow focus:outline-none focus:ring-4 focus:ring-brand/30 disabled:opacity-50"
           >
-            {busy ? 'Finding…' : 'Show Way!'}
+            {busy ? s.finding : s.showWay}
           </button>
           <button
             type="button"
             onClick={() => setCameraOpen(true)}
             disabled={busy}
-            className="rounded-2xl border border-yellow-300 px-5 py-4 text-lg font-extrabold text-yellow-300 focus:outline-none focus:ring-4 focus:ring-yellow-300/30 disabled:opacity-50"
+            className="rounded-2xl border-2 border-brand bg-card px-5 py-4 text-lg font-extrabold text-brand focus:outline-none focus:ring-4 focus:ring-brand/20 disabled:opacity-50"
           >
-            Snap Signboard
+            {s.snapSignboard}
           </button>
         </div>
 
@@ -199,6 +241,7 @@ function App() {
         {route && (
           <>
             <MapViewer
+              language={language}
               step={currentMapStep}
               activeStep={activeStep}
               totalSteps={totalSteps}
@@ -207,23 +250,27 @@ function App() {
               onNext={nextStep}
             />
 
-            <section aria-live="polite" className="rounded-2xl border border-slate-700 bg-slate-900 p-5">
+            <section aria-live="polite" className="rounded-2xl border border-edge bg-card p-5 shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xl font-bold text-yellow-300">Route to {labelFor(routeDestination)}</h2>
-                <span className="text-xs text-slate-300">
-                  {source === 'ai' ? 'AI route' : source === 'saved' ? 'Saved route' : 'Offline route'}
+                <h2 className="text-xl font-bold text-brand">{s.routeTo.replace('{place}', labelFor(routeDestination, language))}</h2>
+                <span className="text-xs font-semibold text-slate-500">
+                  {source === 'ai' ? s.aiRoute : source === 'saved' ? s.savedRoute : s.offlineRoute}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-slate-300">{route.plainLanguageLocation}</p>
-              {route.warning && <p className="mt-3 rounded-lg bg-amber-300 px-3 py-2 text-sm font-semibold text-slate-950">{route.warning}</p>}
-              {route.feederTip && <p className="mt-2 rounded-lg bg-slate-700 px-3 py-2 text-sm text-white">{route.feederTip}</p>}
+              <p className="mt-1 text-sm text-slate-600">{route.plainLanguageLocation}</p>
+              {route.warning && (
+                <p className="mt-3 rounded-lg border border-pinkline/30 bg-pinkline/10 px-3 py-2 text-sm font-semibold text-ink">{route.warning}</p>
+              )}
+              {route.feederTip && (
+                <p className="mt-2 rounded-lg border border-aqua/30 bg-aqua/10 px-3 py-2 text-sm text-ink">{route.feederTip}</p>
+              )}
               <ol className="mt-4 space-y-3">
                 {route.steps.map((step, index) => (
                   <li key={index} className="flex gap-3 text-base leading-snug" aria-current={index === activeStep ? 'step' : undefined}>
                     <span
                       aria-hidden="true"
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                        index === activeStep ? 'bg-green-400 text-slate-950' : 'bg-yellow-300 text-slate-950'
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${
+                        index === activeStep ? 'bg-route' : 'bg-brand-light'
                       }`}
                     >
                       {index + 1}
@@ -238,6 +285,7 @@ function App() {
       </div>
 
       <CameraModal
+        language={language}
         open={cameraOpen}
         busy={busy}
         onClose={() => setCameraOpen(false)}

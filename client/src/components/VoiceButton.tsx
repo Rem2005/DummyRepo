@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Language } from '../utils/offline';
+import { strings } from '../utils/i18n';
 
 interface RecognitionEvent {
   results: ArrayLike<ArrayLike<{ transcript: string }>>;
@@ -30,6 +31,7 @@ interface Props {
 
 export default function VoiceButton({ language, text, disabled, onTranscript }: Props) {
   const [listening, setListening] = useState(false);
+  const s = strings(language);
   const browser = window as SpeechWindow;
   const RecognitionClass = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
 
@@ -54,6 +56,9 @@ export default function VoiceButton({ language, text, disabled, onTranscript }: 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = speechLanguages[language];
+    const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase() === utterance.lang.toLowerCase())
+      ?? window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith(language));
+    if (voice) utterance.voice = voice;
     window.speechSynthesis.speak(utterance);
   };
 
@@ -63,18 +68,18 @@ export default function VoiceButton({ language, text, disabled, onTranscript }: 
         type="button"
         onClick={listen}
         disabled={!RecognitionClass || disabled}
-        title={RecognitionClass ? undefined : 'Voice input is not supported in this browser'}
-        className="rounded-xl border border-slate-500 bg-slate-800 px-4 py-3 text-sm font-bold text-white disabled:opacity-40"
+        title={RecognitionClass ? undefined : s.voiceUnsupported}
+        className="rounded-xl border border-edge bg-card px-4 py-3 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-40"
       >
-        {listening ? 'Listening…' : 'Speak'}
+        {listening ? s.listening : s.speak}
       </button>
       <button
         type="button"
         onClick={speak}
         disabled={!text}
-        className="rounded-xl border border-slate-500 bg-slate-800 px-4 py-3 text-sm font-bold text-white disabled:opacity-40"
+        className="rounded-xl border border-edge bg-card px-4 py-3 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-40"
       >
-        Read step aloud
+        {s.readAloud}
       </button>
     </div>
   );

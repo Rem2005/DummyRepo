@@ -1,13 +1,41 @@
 {
   "destinations": [
-    { "id": "district-court", "label": "District Court" },
-    { "id": "swargate", "label": "Swargate" },
-    { "id": "ramwadi", "label": "Ramwadi" },
-    { "id": "maan-hinjewadi", "label": "Maan (Hinjewadi)" }
+    {
+      "id": "district-court",
+      "label": "District Court",
+      "labelMr": "जिल्हा न्यायालय",
+      "labelHi": "ज़िला न्यायालय"
+    },
+    {
+      "id": "swargate",
+      "label": "Swargate",
+      "labelMr": "स्वारगेट",
+      "labelHi": "स्वारगेट"
+    },
+    {
+      "id": "ramwadi",
+      "label": "Ramwadi",
+      "labelMr": "रामवाडी",
+      "labelHi": "रामवाड़ी"
+    },
+    {
+      "id": "maan-hinjewadi",
+      "label": "Maan (Hinjewadi)",
+      "labelMr": "मान (हिंजवडी)",
+      "labelHi": "मान (हिंजवाड़ी)"
+    }
   ],
   "floors": {
-    "district-court": ["L2", "L1", "G", "B1", "B2"],
-    "swargate": ["G"]
+    "district-court": [
+      "L2",
+      "L1",
+      "G",
+      "B1",
+      "B2"
+    ],
+    "swargate": [
+      "G"
+    ]
   },
   "landmarks": [
     {
@@ -16,8 +44,16 @@
       "station": "district-court",
       "level": "B1",
       "pathId": "path-3",
-      "pin": [300, 140],
-      "plainLanguageLocation": "You are at the Purple Line platform, one floor below the street."
+      "pin": [
+        300,
+        140
+      ],
+      "plainLanguageLocation": "You are at the Purple Line platform, one floor below the street.",
+      "labelMr": "पर्पल लाइन ट्रेन",
+      "labelHi": "पर्पल लाइन ट्रेन",
+      "plainLanguageLocationMr": "तुम्ही पर्पल लाइनच्या प्लॅटफॉर्मवर आहात, रस्त्यापेक्षा एक मजला खाली.",
+      "plainLanguageLocationHi": "आप पर्पल लाइन प्लेटफ़ॉर्म पर हैं, सड़क से एक मंज़िल नीचे.",
+      "line": "purple"
     },
     {
       "id": "aqua-escalator",
@@ -25,8 +61,16 @@
       "station": "district-court",
       "level": "L1",
       "pathId": "path-2",
-      "pin": [240, 200],
-      "plainLanguageLocation": "You are at the escalators to the Aqua Line, one floor above the street."
+      "pin": [
+        240,
+        200
+      ],
+      "plainLanguageLocation": "You are at the escalators to the Aqua Line, one floor above the street.",
+      "labelMr": "अक्वा एस्कॅलेटर",
+      "labelHi": "अक्वा एस्केलेटर",
+      "plainLanguageLocationMr": "तुम्ही अक्वा लाइनकडे जाणाऱ्या एस्कॅलेटरजवळ आहात, रस्त्यापेक्षा एक मजला वर.",
+      "plainLanguageLocationHi": "आप अक्वा लाइन की ओर जाने वाले एस्केलेटर के पास हैं, सड़क से एक मंज़िल ऊपर.",
+      "line": "aqua"
     },
     {
       "id": "lift-panel-m3",
@@ -34,8 +78,16 @@
       "station": "district-court",
       "level": "G",
       "pathId": "path-1",
-      "pin": [120, 200],
-      "plainLanguageLocation": "You are at lift panel M3 on the street-level floor."
+      "pin": [
+        120,
+        200
+      ],
+      "plainLanguageLocation": "You are at lift panel M3 on the street-level floor.",
+      "labelMr": "लिफ्ट पॅनेल M3",
+      "labelHi": "लिफ्ट पैनल M3",
+      "plainLanguageLocationMr": "तुम्ही रस्त्याच्या पातळीवर M3 लिफ्ट पॅनेलजवळ आहात.",
+      "plainLanguageLocationHi": "आप सड़क स्तर पर M3 लिफ्ट पैनल के पास हैं.",
+      "line": "neutral"
     },
     {
       "id": "ticket-counter",
@@ -43,8 +95,16 @@
       "station": "district-court",
       "level": "G",
       "pathId": "path-1",
-      "pin": [40, 260],
-      "plainLanguageLocation": "You are at the ticket counter on the street-level floor."
+      "pin": [
+        40,
+        260
+      ],
+      "plainLanguageLocation": "You are at the ticket counter on the street-level floor.",
+      "labelMr": "तिकीट काउंटर",
+      "labelHi": "टिकट काउंटर",
+      "plainLanguageLocationMr": "तुम्ही रस्त्याच्या पातळीवर तिकीट काउंटरजवळ आहात.",
+      "plainLanguageLocationHi": "आप सड़क स्तर पर टिकट काउंटर के पास हैं.",
+      "line": "neutral"
     }
   ],
   "routes": {
@@ -54,10 +114,54 @@
         "warning": null,
         "feederTip": null,
         "steps": [
-          { "text": "Enter District Court station and follow the signs for the Purple Line platforms.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Turn right at the blue sign and walk past the ticket counter.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [120, 200] },
-          { "text": "Go down one level to the Purple Line platforms.", "station": "district-court", "level": "B1", "pathId": "path-3", "pin": [300, 140] },
-          { "text": "Platform 1 is your train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] }
+          {
+            "text": "Enter District Court station and follow the signs for the Purple Line platforms.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "जिल्हा न्यायालयात प्रवेश करा आणि पर्पल लाइनच्या प्लॅटफॉर्मच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "ज़िला न्यायालय में प्रवेश करें और पर्पल लाइन प्लेटफ़ॉर्म के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Turn right at the blue sign and walk past the ticket counter.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              120,
+              200
+            ],
+            "textMr": "निळ्या चिन्हाकडे उजवे वळा आणि तिकीट काउंटरसमोर चाला.",
+            "textHi": "नीले संकेत की ओर दाएँ मुड़ें और टिकट काउंटर से आगे चलें।"
+          },
+          {
+            "text": "Go down one level to the Purple Line platforms.",
+            "station": "district-court",
+            "level": "B1",
+            "pathId": "path-3",
+            "pin": [
+              300,
+              140
+            ],
+            "textMr": "पर्पल लाइनच्या प्लॅटफॉर्मवर एक मजला खाली जा.",
+            "textHi": "पर्पल लाइन प्लेटफ़ॉर्म पर एक मंज़िल नीचे जाएँ।"
+          },
+          {
+            "text": "Platform 1 is your train towards Swargate.",
+            "station": "district-court",
+            "level": "B1",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "प्लॅटफॉर्म 1 हा स्वारगेटकडे जाणारी ट्रेन आहे.",
+            "textHi": "प्लेटफ़ॉर्म 1 स्वारगेट की ओर जाने वाली ट्रेन है।"
+          }
         ]
       },
       "liftFirst": {
@@ -65,10 +169,54 @@
         "warning": null,
         "feederTip": null,
         "steps": [
-          { "text": "Enter District Court station and follow the signs for the Purple Line platforms.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Take the lift beside the ticket counter up one level.", "station": "district-court", "level": "L1", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "Follow the flat corridor to the lift down to the platforms.", "station": "district-court", "level": "B1", "pathId": "path-3", "pin": [300, 140] },
-          { "text": "Platform 1 is your train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] }
+          {
+            "text": "Enter District Court station and follow the signs for the Purple Line platforms.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "जिल्हा न्यायालयात प्रवेश करा आणि पर्पल लाइनच्या प्लॅटफॉर्मच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "ज़िला न्यायालय में प्रवेश करें और पर्पल लाइन प्लेटफ़ॉर्म के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Take the lift beside the ticket counter up one level.",
+            "station": "district-court",
+            "level": "L1",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "तिकीट काउंटरजवळच्या लिफ्टने एक मजला वर जा.",
+            "textHi": "टिकट काउंटर के पास वाली लिफ्ट से एक मंज़िल ऊपर जाएँ।"
+          },
+          {
+            "text": "Follow the flat corridor to the lift down to the platforms.",
+            "station": "district-court",
+            "level": "B1",
+            "pathId": "path-3",
+            "pin": [
+              300,
+              140
+            ],
+            "textMr": "सपाट कॉरिडोरने चालत लिफ्टने प्लॅटफॉर्मवर खाली जा.",
+            "textHi": "समान स्तर की गलियारे से चलकर लिफ्ट से प्लेटफ़ॉर्म पर नीचे जाएँ।"
+          },
+          {
+            "text": "Platform 1 is your train towards Swargate.",
+            "station": "district-court",
+            "level": "B1",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "प्लॅटफॉर्म 1 हा स्वारगेटकडे जाणारी ट्रेन आहे.",
+            "textHi": "प्लेटफ़ॉर्म 1 स्वारगेट की ओर जाने वाली ट्रेन है।"
+          }
         ]
       }
     },
@@ -78,10 +226,54 @@
         "warning": null,
         "feederTip": null,
         "steps": [
-          { "text": "At District Court, board the Purple Line train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] },
-          { "text": "Get off at Swargate and follow the Exit signs.", "station": "swargate", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Walk through the exit passage.", "station": "swargate", "level": "G", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "You are at the street exit on your left.", "station": "swargate", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+          {
+            "text": "At District Court, board the Purple Line train towards Swargate.",
+            "station": "district-court",
+            "level": "B1",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "जिल्हा न्यायालयात स्वारगेटकडे जाणारी पर्पल लाइन ट्रेनमध्ये बसा.",
+            "textHi": "ज़िला न्यायालय में स्वारगेट की ओर जाने वाली पर्पल लाइन ट्रेन में चढ़ें।"
+          },
+          {
+            "text": "Get off at Swargate and follow the Exit signs.",
+            "station": "swargate",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "स्वारगेटात उतरा आणि बाहेर पडण्याच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "स्वारगेट में उतरें और बाहर निकलें के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Walk through the exit passage.",
+            "station": "swargate",
+            "level": "G",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "बाहेर पडण्याच्या मार्गाने चाला.",
+            "textHi": "निकासी मार्ग से चलें।"
+          },
+          {
+            "text": "You are at the street exit on your left.",
+            "station": "swargate",
+            "level": "G",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "तुम्ही डावीकडील रस्त्यावरील प्रवेशद्वारावर आहात.",
+            "textHi": "आप बाईं ओर सड़क स्तर पर निकासी पर हैं।"
+          }
         ]
       },
       "liftFirst": {
@@ -89,10 +281,54 @@
         "warning": null,
         "feederTip": null,
         "steps": [
-          { "text": "At District Court, board the Purple Line train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] },
-          { "text": "Get off at Swargate and take the lift beside the help desk up one level.", "station": "swargate", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Follow the flat passage to the exit.", "station": "swargate", "level": "G", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "You are at the street exit on your left.", "station": "swargate", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+          {
+            "text": "At District Court, board the Purple Line train towards Swargate.",
+            "station": "district-court",
+            "level": "B1",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "जिल्हा न्यायालयात स्वारगेटकडे जाणारी पर्पल लाइन ट्रेनमध्ये बसा.",
+            "textHi": "ज़िला न्यायालय में स्वारगेट की ओर जाने वाली पर्पल लाइन ट्रेन में चढ़ें।"
+          },
+          {
+            "text": "Get off at Swargate and take the lift beside the help desk up one level.",
+            "station": "swargate",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "स्वारगेटात उतरा आणि मदत कक्षाजवळच्या लिफ्टने वर जा.",
+            "textHi": "स्वारगेट में उतरें और सहायता कक्ष के पास वाली लिफ्ट से ऊपर जाएँ।"
+          },
+          {
+            "text": "Follow the flat passage to the exit.",
+            "station": "swargate",
+            "level": "G",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "सपाट मार्गाने बाहेर पडण्याच्या दिशेने चाला.",
+            "textHi": "समान स्तर के मार्ग से निकासी की ओर चलें।"
+          },
+          {
+            "text": "You are at the street exit on your left.",
+            "station": "swargate",
+            "level": "G",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "तुम्ही डावीकडील रस्त्यावरील प्रवेशद्वारावर आहात.",
+            "textHi": "आप बाईं ओर सड़क स्तर पर निकासी पर हैं।"
+          }
         ]
       }
     },
@@ -102,10 +338,54 @@
         "warning": null,
         "feederTip": null,
         "steps": [
-          { "text": "At District Court, follow the signs for the Aqua Line towards Ramwadi.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Go up one level on the escalator to the Aqua Line corridor.", "station": "district-court", "level": "L1", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "Board the train on Platform 2 towards Ramwadi.", "station": "district-court", "level": "L1", "pathId": "path-3", "pin": [300, 140] },
-          { "text": "At Ramwadi, follow the Exit signs down to the street.", "station": "district-court", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+          {
+            "text": "At District Court, follow the signs for the Aqua Line towards Ramwadi.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "जिल्हा न्यायालयात रामवाडीकडे जाणाऱ्या अक्वा लाइनच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "ज़िला न्यायालय में रामवाड़ी की ओर जाने वाली अक्वा लाइन के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Go up one level on the escalator to the Aqua Line corridor.",
+            "station": "district-court",
+            "level": "L1",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "एस्कॅलेटरने एक मजला वर जाऊन अक्वा लाइनच्या कॉरिडोरवर जा.",
+            "textHi": "एस्केलेटर से एक मंज़िल ऊपर जाकर अक्वा लाइन गलियारे में जाएँ।"
+          },
+          {
+            "text": "Board the train on Platform 2 towards Ramwadi.",
+            "station": "district-court",
+            "level": "L1",
+            "pathId": "path-3",
+            "pin": [
+              300,
+              140
+            ],
+            "textMr": "प्लॅटफॉर्म 2 वरील रामवाडीकडे जाणारी ट्रेनमध्ये बसा.",
+            "textHi": "प्लेटफ़ॉर्म 2 पर रामवाड़ी की ओर जाने वाली ट्रेन में चढ़ें।"
+          },
+          {
+            "text": "At Ramwadi, follow the Exit signs down to the street.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "रामवाडीत उतरून बाहेर पडण्याच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "रामवाड़ी में उतरकर बाहर निकलें संकेतों का पालन करें।"
+          }
         ]
       },
       "liftFirst": {
@@ -113,10 +393,54 @@
         "warning": null,
         "feederTip": null,
         "steps": [
-          { "text": "At District Court, follow the signs for the Aqua Line towards Ramwadi.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Take the lift near the information desk up one level.", "station": "district-court", "level": "L1", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "Board the train on Platform 2 towards Ramwadi.", "station": "district-court", "level": "L1", "pathId": "path-3", "pin": [300, 140] },
-          { "text": "At Ramwadi, take the lift down to the street exit.", "station": "district-court", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+          {
+            "text": "At District Court, follow the signs for the Aqua Line towards Ramwadi.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "जिल्हा न्यायालयात रामवाडीकडे जाणाऱ्या अक्वा लाइनच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "ज़िला न्यायालय में रामवाड़ी की ओर जाने वाली अक्वा लाइन के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Take the lift near the information desk up one level.",
+            "station": "district-court",
+            "level": "L1",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "माहिती कक्षाजवळच्या लिफ्टने एक मजला वर जा.",
+            "textHi": "सूचना कक्ष के पास वाली लिफ्ट से एक मंज़िल ऊपर जाएँ।"
+          },
+          {
+            "text": "Board the train on Platform 2 towards Ramwadi.",
+            "station": "district-court",
+            "level": "L1",
+            "pathId": "path-3",
+            "pin": [
+              300,
+              140
+            ],
+            "textMr": "प्लॅटफॉर्म 2 वरील रामवाडीकडे जाणारी ट्रेनमध्ये बसा.",
+            "textHi": "प्लेटफ़ॉर्म 2 पर रामवाड़ी की ओर जाने वाली ट्रेन में चढ़ें।"
+          },
+          {
+            "text": "At Ramwadi, take the lift down to the street exit.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "रामवाडीत लिफ्टने खाली जाऊन रस्त्यावरील प्रवेशद्वारावर जा.",
+            "textHi": "रामवाड़ी में लिफ्ट से नीचे जाकर सड़क स्तर पर निकासी पर जाएँ।"
+          }
         ]
       }
     },
@@ -126,22 +450,118 @@
         "warning": "At District Court you need a second ticket for the Pink Line. Scan the separate QR code at the Pink Line gate.",
         "feederTip": "Some Pink Line stations open in phases. If your station is not open yet, take the feeder bus from the entrance.",
         "steps": [
-          { "text": "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Scan your Pink Line QR ticket at the gate and cross the connecting bridge.", "station": "district-court", "level": "G", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "Go down two levels to the Pink Line platforms.", "station": "district-court", "level": "B2", "pathId": "path-3", "pin": [300, 140] },
-          { "text": "Board the train on Platform 1 towards Maan (Hinjewadi).", "station": "district-court", "level": "B2", "pathId": "path-4", "pin": [360, 140] }
-        ]
+          {
+            "text": "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "जिल्हा न्यायालयात मान (हिंजवडी) कडे जाणाऱ्या पिंक लाइनच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "ज़िला न्यायालय में मान (हिंजवाड़ी) की ओर जाने वाली पिंक लाइन के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Scan your Pink Line QR ticket at the gate and cross the connecting bridge.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "पिंक लाइनचा QR तिकीट गेटवर स्कॅन करा आणि जोडपूल ओलांडा.",
+            "textHi": "पिंक लाइन का QR टिकट गेट पर स्कैन करें और कनेक्टिंग ब्रिज पार करें।"
+          },
+          {
+            "text": "Go down two levels to the Pink Line platforms.",
+            "station": "district-court",
+            "level": "B2",
+            "pathId": "path-3",
+            "pin": [
+              300,
+              140
+            ],
+            "textMr": "पिंक लाइनच्या प्लॅटफॉर्मवर दोन मजले खाली जा.",
+            "textHi": "पिंक लाइन प्लेटफ़ॉर्म पर दो मंज़िलें नीचे जाएँ।"
+          },
+          {
+            "text": "Board the train on Platform 1 towards Maan (Hinjewadi).",
+            "station": "district-court",
+            "level": "B2",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "प्लॅटफॉर्म 1 वरील मान (हिंजवडी) कडे जाणारी ट्रेनमध्ये बसा.",
+            "textHi": "प्लेटफ़ॉर्म 1 पर मान (हिंजवाड़ी) की ओर जाने वाली ट्रेन में चढ़ें।"
+          }
+        ],
+        "warningMr": "जिल्हा न्यायालयात पिंक लाइनसाठी दुसरे तिकीट काढावे लागेल. पिंक लाइनच्या गेटवर वेगळा QR कोड स्कॅन करा.",
+        "warningHi": "ज़िला न्यायालय में पिंक लाइन के लिए दूसरी टिकट लेनी होगी। पिंक लाइन गेट पर अलग QR कोड स्कैन करें।",
+        "feederTipMr": "काही पिंक लाइन स्टेशन टप्प्याटप्प्याने सुरू होतात. तुमचे स्टेशन अजून सुरू नसल्यास प्रवेशद्वारावरून फीडर बस घ्या.",
+        "feederTipHi": "कुछ पिंक लाइन स्टेशन चरणों में खुलते हैं। आपका स्टेशन अभी खुला नहीं है तो प्रवेश द्वार से फीडर बस लें।"
       },
       "liftFirst": {
         "routeId": "dc-pink-maan-lift",
         "warning": "At District Court you need a second ticket for the Pink Line. Scan the separate QR code at the Pink Line gate.",
         "feederTip": "Some Pink Line stations open in phases. If your station is not open yet, take the feeder bus from the entrance.",
         "steps": [
-          { "text": "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
-          { "text": "Scan your Pink Line QR ticket, then cross the flat bridge to the lift.", "station": "district-court", "level": "G", "pathId": "path-2", "pin": [240, 200] },
-          { "text": "Take the lift down two levels to the Pink Line platforms.", "station": "district-court", "level": "B2", "pathId": "path-3", "pin": [300, 140] },
-          { "text": "Board the train on Platform 1 towards Maan (Hinjewadi).", "station": "district-court", "level": "B2", "pathId": "path-4", "pin": [360, 140] }
-        ]
+          {
+            "text": "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-1",
+            "pin": [
+              40,
+              260
+            ],
+            "textMr": "जिल्हा न्यायालयात मान (हिंजवडी) कडे जाणाऱ्या पिंक लाइनच्या चिन्हांचा अनुसरण करा.",
+            "textHi": "ज़िला न्यायालय में मान (हिंजवाड़ी) की ओर जाने वाली पिंक लाइन के संकेतों का पालन करें।"
+          },
+          {
+            "text": "Scan your Pink Line QR ticket, then cross the flat bridge to the lift.",
+            "station": "district-court",
+            "level": "G",
+            "pathId": "path-2",
+            "pin": [
+              240,
+              200
+            ],
+            "textMr": "पिंक लाइनचे QR स्कॅन करा, मग सपाट पुलावरून लिफ्टकडे जा.",
+            "textHi": "पिंक लाइन का QR स्कैन करें, फिर समान स्तर के पुल से लिफ्ट की ओर जाएँ।"
+          },
+          {
+            "text": "Take the lift down two levels to the Pink Line platforms.",
+            "station": "district-court",
+            "level": "B2",
+            "pathId": "path-3",
+            "pin": [
+              300,
+              140
+            ],
+            "textMr": "लिफ्टने दोन मजले खाली जाऊन पिंक लाइन प्लॅटफॉर्मवर जा.",
+            "textHi": "लिफ्ट से दो मंज़िलें नीचे जाकर पिंक लाइन प्लेटफ़ॉर्म पर जाएँ।"
+          },
+          {
+            "text": "Board the train on Platform 1 towards Maan (Hinjewadi).",
+            "station": "district-court",
+            "level": "B2",
+            "pathId": "path-4",
+            "pin": [
+              360,
+              140
+            ],
+            "textMr": "प्लॅटफॉर्म 1 वरील मान (हिंजवडी) कडे जाणारी ट्रेनमध्ये बसा.",
+            "textHi": "प्लेटफ़ॉर्म 1 पर मान (हिंजवाड़ी) की ओर जाने वाली ट्रेन में चढ़ें।"
+          }
+        ],
+        "warningMr": "जिल्हा न्यायालयात पिंक लाइनसाठी दुसरे तिकीट काढावे लागेल. पिंक लाइनच्या गेटवर वेगळा QR कोड स्कॅन करा.",
+        "warningHi": "ज़िला न्यायालय में पिंक लाइन के लिए दूसरी टिकट लेनी होगी। पिंक लाइन गेट पर अलग QR कोड स्कैन करें।",
+        "feederTipMr": "काही पिंक लाइन स्टेशन टप्प्याटप्प्याने सुरू होतात. तुमचे स्टेशन अजून सुरू नसल्यास प्रवेशद्वारावरून फीडर बस घ्या.",
+        "feederTipHi": "कुछ पिंक लाइन स्टेशन चरणों में खुलते हैं। आपका स्टेशन अभी खुला नहीं है तो प्रवेश द्वार से फीडर बस लें।"
       }
     }
   }

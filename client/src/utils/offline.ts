@@ -1,7 +1,8 @@
 import stationData from '../data/stations.json';
 import stationsUrl from '../data/stations.json?url';
+import { strings, type Language } from './i18n';
 
-export type Language = 'en' | 'mr' | 'hi';
+export type { Language } from './i18n';
 
 export interface NavigationResponse {
   detectedStation: string;
@@ -21,31 +22,55 @@ export interface MapStep {
 }
 
 type Mode = 'standard' | 'liftFirst';
+type Localized = { textMr?: string; textHi?: string };
 interface RouteStep extends MapStep {
   text: string;
+  textMr?: string;
+  textHi?: string;
 }
 interface Route {
   routeId: string;
   warning: string | null;
+  warningMr?: string;
+  warningHi?: string;
   feederTip: string | null;
+  feederTipMr?: string;
+  feederTipHi?: string;
   steps: RouteStep[];
 }
 interface Landmark extends MapStep {
   id: string;
   label: string;
+  labelMr?: string;
+  labelHi?: string;
+  line: string;
   plainLanguageLocation: string;
+  plainLanguageLocationMr?: string;
+  plainLanguageLocationHi?: string;
+}
+interface Destination {
+  id: string;
+  label: string;
+  labelMr?: string;
+  labelHi?: string;
 }
 
 const routes = stationData.routes as Record<string, Record<Mode, Route>>;
 const landmarks = stationData.landmarks as Landmark[];
+const destinations = stationData.destinations as Destination[];
 const STORAGE_KEY = 'metromap_active_route';
 
 // Referencing the URL keeps stations.json as a separate precached asset for offline use.
 export const stationsAssetUrl = stationsUrl;
-export const quickPickOptions = landmarks.map(({ id, label }) => ({ id, label }));
+export const quickPickOptions = landmarks.map(({ id }) => ({ id }));
 
 const getLandmark = (id: string) => landmarks.find((item) => item.id === id) ?? landmarks[0];
 const getRoute = (destination: string, liftFirst: boolean) => routes[destination]?.[liftFirst ? 'liftFirst' : 'standard'] ?? null;
+const pickLocalized = (value: string, localized: Localized, language: Language): string => {
+  if (language === 'mr') return localized.textMr ?? value;
+  if (language === 'hi') return localized.textHi ?? value;
+  return value;
+};
 
 export function saveRoute(route: NavigationResponse): void {
   try {
@@ -64,25 +89,55 @@ export function loadSavedRoute(): NavigationResponse | null {
   }
 }
 
-export function labelFor(destination: string): string {
-  return stationData.destinations.find((item) => item.id === destination)?.label ?? destination;
+export function labelFor(destination: string, language: Language = 'en'): string {
+  const item = destinations.find((entry) => entry.id === destination);
+  if (!item) return destination;
+  if (language === 'mr') return item.labelMr ?? item.label;
+  if (language === 'hi') return item.labelHi ?? item.label;
+  return item.label;
+}
+
+export function landmarkLabel(id: string, language: Language = 'en'): string {
+  const item = getLandmark(id);
+  if (language === 'mr') return item.labelMr ?? item.label;
+  if (language === 'hi') return item.labelHi ?? item.label;
+  return item.label;
+}
+
+export function landmarkLine(id: string): string {
+  return getLandmark(id).line;
 }
 
 export function levelsFor(station: string): string[] {
   return (stationData.floors as Record<string, string[]>)[station] ?? ['G'];
 }
 
-export function localNavigate(landmarkId: string, destination: string, liftFirst: boolean): NavigationResponse {
+export function localNavigate(landmarkId: string, destination: string, liftFirst: boolean, language: Language = 'en'): NavigationResponse {
   const landmark = getLandmark(landmarkId);
   const route = getRoute(destination, liftFirst);
+  const location = language === 'mr'
+    ? landmark.plainLanguageLocationMr ?? landmark.plainLanguageLocation
+    : language === 'hi'
+      ? landmark.plainLanguageLocationHi ?? landmark.plainLanguageLocation
+      : landmark.plainLanguageLocation;
+  const warning = route?.warning
+    ? language === 'mr' ? (route.warningMr ?? route.warning) : language === 'hi' ? (route.warningHi ?? route.warning) : route.warning
+    : null;
+  const feederTip = route?.feederTip
+    ? language === 'mr' ? (route.feederTipMr ?? route.feederTip) : language === 'hi' ? (route.feederTipHi ?? route.feederTip) : route.feederTip
+    : null;
+
   return {
     detectedStation: landmark.station,
     detectedLevel: landmark.level,
-    plainLanguageLocation: landmark.plainLanguageLocation,
+    plainLanguageLocation: strings(language).youAreHerePrefix.replace('{place}', location),
     routeId: route?.routeId ?? 'offline-route',
-    steps: [`You are here: ${landmark.plainLanguageLocation}`, ...(route?.steps.map((step) => step.text) ?? [])],
-    warning: route?.warning ?? null,
-    feederTip: route?.feederTip ?? null,
+    steps: [
+      strings(language).youAreHerePrefix.replace('{place}', location),
+      ...(route?.steps.map((step) => pickLocalized(step.text, step, language)) ?? []),
+    ],
+    warning,
+    feederTip,
   };
 }
 
@@ -109,7 +164,10 @@ export interface RouteResult {
 }
 
 export async function requestRoute(payload: NavigatePayload, landmarkId: string): Promise<RouteResult> {
-  const fallback = (): RouteResult => ({ route: localNavigate(landmarkId, payload.destination, payload.liftFirst), source: 'offline' });
+  const fallback = (): RouteResult => ({
+    route: localNavigate(landmarkId, payload.destination, payload.liftFirst, payload.language),
+    source: 'offline',
+  });
 
   if (!navigator.onLine) {
     const result = fallback();
