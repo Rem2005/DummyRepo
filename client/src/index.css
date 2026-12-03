@@ -9,3 +9,25 @@ html {
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+
+.floor-map path[id^='path-'] {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.floor-map path.active {
+  stroke: #4ade80;
+  stroke-width: 14;
+  filter: drop-shadow(0 0 6px #4ade80);
+  animation: metromap-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes metromap-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

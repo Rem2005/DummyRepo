@@ -13,6 +13,8 @@ FROM node:20-alpine AS production
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
+# Override at runtime with: docker run -e GEMINI_API_KEY=... / gcloud run --set-env-vars
+ENV GEMINI_API_KEY=""
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/client/package.json client/

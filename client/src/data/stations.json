@@ -5,62 +5,144 @@
     { "id": "ramwadi", "label": "Ramwadi" },
     { "id": "maan-hinjewadi", "label": "Maan (Hinjewadi)" }
   ],
+  "floors": {
+    "district-court": ["L2", "L1", "G", "B1", "B2"],
+    "swargate": ["G"]
+  },
+  "landmarks": [
+    {
+      "id": "purple-line-train",
+      "label": "Purple Line Train",
+      "station": "district-court",
+      "level": "B1",
+      "pathId": "path-3",
+      "pin": [300, 140],
+      "plainLanguageLocation": "You are at the Purple Line platform, one floor below the street."
+    },
+    {
+      "id": "aqua-escalator",
+      "label": "Aqua Escalator",
+      "station": "district-court",
+      "level": "L1",
+      "pathId": "path-2",
+      "pin": [240, 200],
+      "plainLanguageLocation": "You are at the escalators to the Aqua Line, one floor above the street."
+    },
+    {
+      "id": "lift-panel-m3",
+      "label": "Lift Panel M3",
+      "station": "district-court",
+      "level": "G",
+      "pathId": "path-1",
+      "pin": [120, 200],
+      "plainLanguageLocation": "You are at lift panel M3 on the street-level floor."
+    },
+    {
+      "id": "ticket-counter",
+      "label": "Ticket Counter",
+      "station": "district-court",
+      "level": "G",
+      "pathId": "path-1",
+      "pin": [40, 260],
+      "plainLanguageLocation": "You are at the ticket counter on the street-level floor."
+    }
+  ],
   "routes": {
     "district-court": {
-      "standard": [
-        "Enter District Court station and follow the signs for the Purple Line platforms.",
-        "Go up one level on the escalator, then turn right at the blue sign.",
-        "Walk past the ticket counters and take the stairs down one level to the platforms.",
-        "Platform 1 is your train towards Swargate."
-      ],
-      "liftFirst": [
-        "Enter District Court station and follow the signs for the Purple Line platforms.",
-        "Take the lift beside the ticket counters up one level.",
-        "Turn right at the blue sign and follow the flat corridor.",
-        "Take the lift down one level to the platforms. Platform 1 goes towards Swargate."
-      ]
+      "standard": {
+        "routeId": "dc-purple-standard",
+        "warning": null,
+        "feederTip": null,
+        "steps": [
+          { "text": "Enter District Court station and follow the signs for the Purple Line platforms.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Turn right at the blue sign and walk past the ticket counter.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [120, 200] },
+          { "text": "Go down one level to the Purple Line platforms.", "station": "district-court", "level": "B1", "pathId": "path-3", "pin": [300, 140] },
+          { "text": "Platform 1 is your train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      },
+      "liftFirst": {
+        "routeId": "dc-purple-lift",
+        "warning": null,
+        "feederTip": null,
+        "steps": [
+          { "text": "Enter District Court station and follow the signs for the Purple Line platforms.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Take the lift beside the ticket counter up one level.", "station": "district-court", "level": "L1", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "Follow the flat corridor to the lift down to the platforms.", "station": "district-court", "level": "B1", "pathId": "path-3", "pin": [300, 140] },
+          { "text": "Platform 1 is your train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      }
     },
     "swargate": {
-      "standard": [
-        "At District Court, follow the signs for the Purple Line towards Swargate.",
-        "Board the train on Platform 1 and ride to Swargate.",
-        "Get off and follow the Exit signs up one level.",
-        "Take the escalator to the street. The exit is on your left."
-      ],
-      "liftFirst": [
-        "At District Court, follow the signs for the Purple Line towards Swargate.",
-        "Board the train on Platform 1 and ride to Swargate.",
-        "Get off and take the lift beside the help desk up one level.",
-        "Follow the flat passage to the street exit on your left."
-      ]
+      "standard": {
+        "routeId": "dc-swargate-standard",
+        "warning": null,
+        "feederTip": null,
+        "steps": [
+          { "text": "At District Court, board the Purple Line train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] },
+          { "text": "Get off at Swargate and follow the Exit signs.", "station": "swargate", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Walk through the exit passage.", "station": "swargate", "level": "G", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "You are at the street exit on your left.", "station": "swargate", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      },
+      "liftFirst": {
+        "routeId": "dc-swargate-lift",
+        "warning": null,
+        "feederTip": null,
+        "steps": [
+          { "text": "At District Court, board the Purple Line train towards Swargate.", "station": "district-court", "level": "B1", "pathId": "path-4", "pin": [360, 140] },
+          { "text": "Get off at Swargate and take the lift beside the help desk up one level.", "station": "swargate", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Follow the flat passage to the exit.", "station": "swargate", "level": "G", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "You are at the street exit on your left.", "station": "swargate", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      }
     },
     "ramwadi": {
-      "standard": [
-        "At District Court, follow the signs for the Aqua Line towards Ramwadi.",
-        "Go down one level on the escalator to the Aqua Line platforms.",
-        "Board the train on Platform 2 and ride to Ramwadi.",
-        "At Ramwadi, follow the Exit signs up one level to the street."
-      ],
-      "liftFirst": [
-        "At District Court, follow the signs for the Aqua Line towards Ramwadi.",
-        "Take the lift near the information desk down one level to the Aqua Line platforms.",
-        "Board the train on Platform 2 and ride to Ramwadi.",
-        "At Ramwadi, take the lift up one level to the street exit."
-      ]
+      "standard": {
+        "routeId": "dc-aqua-ramwadi-standard",
+        "warning": null,
+        "feederTip": null,
+        "steps": [
+          { "text": "At District Court, follow the signs for the Aqua Line towards Ramwadi.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Go up one level on the escalator to the Aqua Line corridor.", "station": "district-court", "level": "L1", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "Board the train on Platform 2 towards Ramwadi.", "station": "district-court", "level": "L1", "pathId": "path-3", "pin": [300, 140] },
+          { "text": "At Ramwadi, follow the Exit signs down to the street.", "station": "district-court", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      },
+      "liftFirst": {
+        "routeId": "dc-aqua-ramwadi-lift",
+        "warning": null,
+        "feederTip": null,
+        "steps": [
+          { "text": "At District Court, follow the signs for the Aqua Line towards Ramwadi.", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Take the lift near the information desk up one level.", "station": "district-court", "level": "L1", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "Board the train on Platform 2 towards Ramwadi.", "station": "district-court", "level": "L1", "pathId": "path-3", "pin": [300, 140] },
+          { "text": "At Ramwadi, take the lift down to the street exit.", "station": "district-court", "level": "G", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      }
     },
     "maan-hinjewadi": {
-      "standard": [
-        "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).",
-        "Cross the connecting bridge on the same level, then go down one level to the Pink Line platforms.",
-        "Board the train on Platform 1 and ride to Maan (Hinjewadi).",
-        "At Maan, follow the Exit signs up one level to the street."
-      ],
-      "liftFirst": [
-        "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).",
-        "Cross the flat connecting bridge, then take the lift down one level to the Pink Line platforms.",
-        "Board the train on Platform 1 and ride to Maan (Hinjewadi).",
-        "At Maan, take the lift up one level to the street exit."
-      ]
+      "standard": {
+        "routeId": "dc-pink-maan-standard",
+        "warning": "At District Court you need a second ticket for the Pink Line. Scan the separate QR code at the Pink Line gate.",
+        "feederTip": "Some Pink Line stations open in phases. If your station is not open yet, take the feeder bus from the entrance.",
+        "steps": [
+          { "text": "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Scan your Pink Line QR ticket at the gate and cross the connecting bridge.", "station": "district-court", "level": "G", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "Go down two levels to the Pink Line platforms.", "station": "district-court", "level": "B2", "pathId": "path-3", "pin": [300, 140] },
+          { "text": "Board the train on Platform 1 towards Maan (Hinjewadi).", "station": "district-court", "level": "B2", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      },
+      "liftFirst": {
+        "routeId": "dc-pink-maan-lift",
+        "warning": "At District Court you need a second ticket for the Pink Line. Scan the separate QR code at the Pink Line gate.",
+        "feederTip": "Some Pink Line stations open in phases. If your station is not open yet, take the feeder bus from the entrance.",
+        "steps": [
+          { "text": "At District Court, follow the signs for the Pink Line towards Maan (Hinjewadi).", "station": "district-court", "level": "G", "pathId": "path-1", "pin": [40, 260] },
+          { "text": "Scan your Pink Line QR ticket, then cross the flat bridge to the lift.", "station": "district-court", "level": "G", "pathId": "path-2", "pin": [240, 200] },
+          { "text": "Take the lift down two levels to the Pink Line platforms.", "station": "district-court", "level": "B2", "pathId": "path-3", "pin": [300, 140] },
+          { "text": "Board the train on Platform 1 towards Maan (Hinjewadi).", "station": "district-court", "level": "B2", "pathId": "path-4", "pin": [360, 140] }
+        ]
+      }
     }
   }
 }
