@@ -12,22 +12,14 @@ body {
 
 .floor-map path[id^='path-'] {
   fill: none;
-  stroke: #94a3b8;
-  stroke-width: 10;
+  stroke: #10b981;
+  stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  display: none;
 }
 
-.floor-map path.active {
-  stroke: #10b981;
-  stroke-width: 14;
-  filter: drop-shadow(0 0 6px #10b981);
-  animation: metromap-pulse 1.2s ease-in-out infinite;
-}
-
-@keyframes metromap-pulse {
-  50% {
-    opacity: 0.55;
-  }
+.floor-map path[id^='path-'].active {
+  display: inline;
+  filter: drop-shadow(0 0 4px #10b981);
 }

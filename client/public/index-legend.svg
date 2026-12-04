@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260">
+  
+  <rect width="820" height="260" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+
+  
+  <path d="M 0 12 Q 0 0 12 0 L 808 0 Q 820 0 820 12 L 820 44 L 0 44 Z" fill="#6D28D9" />
+  <text x="24" y="29" font-family="sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">Index</text>
+
+  
+  
+  <rect x="28" y="68" width="64" height="16" fill="#FFFFFF" stroke="#BE185D" stroke-width="1.5" />
+  <path d="M36,68 V84 M44,68 V84 M52,68 V84 M60,68 V84 M68,68 V84 M76,68 V84 M84,68 V84" stroke="#BE185D" stroke-width="1" />
+  <text x="106" y="75" font-family="sans-serif" font-size="12" fill="#0F172A">Escalators</text>
+  <text x="106" y="90" font-family="sans-serif" font-size="11" fill="#475569">(Purple Line)</text>
+
+  
+  <rect x="28" y="114" width="64" height="16" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.5" />
+  <path d="M36,114 V130 M44,114 V130 M52,114 V130 M60,114 V130 M68,114 V130 M76,114 V130 M84,114 V130" stroke="#0EA5E9" stroke-width="1" />
+  <text x="106" y="121" font-family="sans-serif" font-size="12" fill="#0F172A">Escalators</text>
+  <text x="106" y="136" font-family="sans-serif" font-size="11" fill="#475569">(Aqua Line)</text>
+
+  
+  <line x1="28" y1="164" x2="92" y2="164" stroke="#0EA5E9" stroke-width="1.5" />
+  <line x1="28" y1="170" x2="92" y2="170" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="6 4" />
+  <line x1="28" y1="176" x2="92" y2="176" stroke="#0EA5E9" stroke-width="1.5" />
+  <text x="106" y="174" font-family="sans-serif" font-size="12" fill="#0F172A">Metro Track (Aqua)</text>
+
+  
+  <rect x="28" y="210" width="64" height="10" rx="5" fill="#10B981" />
+  <text x="106" y="219" font-family="sans-serif" font-size="12" fill="#0F172A">Entry / Exit Gate &amp; Route</text>
+
+  
+  
+  <rect x="275" y="66" width="54" height="32" rx="2" fill="#BE185D" />
+  <path d="M281,66 V98 M287,66 V98 M293,66 V98 M299,66 V98 M305,66 V98 M311,66 V98 M317,66 V98 M323,66 V98" stroke="#FCE7F3" stroke-width="1" opacity="0.65" />
+  <text x="342" y="86" font-family="sans-serif" font-size="12" fill="#0F172A">Shop</text>
+
+  
+  <rect x="275" y="122" width="54" height="28" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="302" y1="122" x2="302" y2="150" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="342" y="140" font-family="sans-serif" font-size="12" fill="#0F172A">Lift</text>
+
+  
+  <rect x="285" y="182" width="34" height="34" fill="#D1D5DB" stroke="#94A3B8" stroke-width="2" />
+  <text x="342" y="203" font-family="sans-serif" font-size="12" fill="#0F172A">Enquiry Room</text>
+
+  
+  
+  <g fill="#94A3B8">
+    <rect x="460" y="68" width="24" height="3" />
+    <rect x="460" y="75" width="24" height="3" />
+    <rect x="460" y="82" width="24" height="3" />
+    <rect x="460" y="89" width="24" height="3" />
+    <rect x="460" y="96" width="24" height="3" />
+  </g>
+  <text x="498" y="86" font-family="sans-serif" font-size="12" fill="#0F172A">Fare Gates</text>
+
+  
+  <rect x="455" y="120" width="34" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+  <path d="M455,128 H489 M455,136 H489 M455,144 H489 M455,152 H489 M472,120 V164" stroke="#CBD5E1" stroke-width="1" />
+  <text x="498" y="146" font-family="sans-serif" font-size="12" fill="#0F172A">Stairs</text>
+
+  
+  <rect x="455" y="182" width="34" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+  <path d="M455,190 H489 M455,198 H489 M455,206 H489 M455,214 H489" stroke="#CBD5E1" stroke-width="1" />
+  <text x="498" y="208" font-family="sans-serif" font-size="12" fill="#0F172A">Escalators</text>
+
+  
+  
+  <rect x="615" y="68" width="64" height="24" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+  <text x="692" y="84" font-family="sans-serif" font-size="12" fill="#0F172A">Train Space</text>
+
+  
+  <rect x="635" y="130" width="24" height="8" fill="#10B981" />
+  <text x="692" y="138" font-family="sans-serif" font-size="12" fill="#0F172A">Train Doors</text>
+
+  
+  <path d="M 632 198 L 642 198 L 642 184 M 662 198 L 652 198 L 652 184" fill="none" stroke="#FACC15" stroke-width="2" />
+  <text x="692" y="195" font-family="sans-serif" font-size="12" fill="#0F172A">Boarding Zone</text>
+</svg>

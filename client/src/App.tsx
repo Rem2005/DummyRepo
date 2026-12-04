@@ -19,10 +19,12 @@ import {
 import { strings } from './utils/i18n';
 
 function App() {
+  const [station, setStation] = useState(stationData.stations[0].id);
   const [destination, setDestination] = useState(stationData.destinations[0].id);
   const [liftFirst, setLiftFirst] = useState(false);
   const [language, setLanguage] = useState<Language>('en');
   const [landmarkId, setLandmarkId] = useState(quickPickOptions[0].id);
+  const [pickFloor, setPickFloor] = useState('G');
   const [route, setRoute] = useState<NavigationResponse | null>(null);
   const [routeDestination, setRouteDestination] = useState(destination);
   const [mapSteps, setMapSteps] = useState(() => mapStepsFor(quickPickOptions[0].id, stationData.destinations[0].id, false));
@@ -126,7 +128,7 @@ function App() {
 
   return (
     <main className="min-h-screen bg-surface text-ink">
-      <div className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-6 px-5 py-10">
+      <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col gap-6 px-5 py-10">
         <header>
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -140,7 +142,20 @@ function App() {
         </header>
 
         <section className="rounded-2xl border border-edge bg-card p-5 shadow-sm">
-          <label htmlFor="destination" className="block text-lg font-semibold text-ink">
+          <label htmlFor="station" className="block text-lg font-semibold text-ink">
+            {s.stationLabel}
+          </label>
+          <select
+            id="station"
+            value={station}
+            onChange={(event) => setStation(event.target.value)}
+            className="mt-3 w-full rounded-xl border border-edge bg-surface px-4 py-3 text-lg font-medium text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
+          >
+            {stationData.stations.map((item) => (
+              <option key={item.id} value={item.id}>{labelFor(item.id, language)}</option>
+            ))}
+          </select>
+          <label htmlFor="destination" className="mt-4 block text-lg font-semibold text-ink">
             {s.destinationLabel}
           </label>
           <select
@@ -156,7 +171,6 @@ function App() {
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
             <span className="rounded-full bg-brand/10 px-2 py-1 text-brand">● {s.purpleLine}</span>
             <span className="rounded-full bg-aqua/10 px-2 py-1 text-aqua">● {s.aquaLine}</span>
-            <span className="rounded-full bg-pinkline/10 px-2 py-1 text-pinkline">● {s.pinkLine}</span>
           </div>
           <label htmlFor="language" className="mt-4 block text-sm font-semibold text-slate-600">
             {s.languageLabel}
@@ -196,25 +210,55 @@ function App() {
         <section className="rounded-2xl border border-edge bg-card p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-ink">{s.inFront}</h2>
           <p className="mt-1 text-sm text-slate-600">{s.inFrontHint}</p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            {quickPickOptions.map((item) => {
-              const active = landmarkId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => pickLocation(item.id)}
-                  aria-pressed={active}
-                  className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand ${
-                    active ? 'border-brand bg-brand text-white' : 'border-edge bg-surface text-ink'
-                  }`}
-                >
-                  <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${active ? 'bg-white' : lineColors[landmarkLine(item.id)] ?? 'bg-slate-400'}`} />
-                  {landmarkLabel(item.id, language)}
-                </button>
-              );
-            })}
+          <div className="mt-3 flex gap-2 overflow-x-auto" role="group" aria-label={s.chooseFloor}>
+            {['G', 'L1', 'L2', 'B1', 'B2'].map((floor) => (
+              <button
+                key={floor}
+                type="button"
+                onClick={() => setPickFloor(floor)}
+                aria-pressed={pickFloor === floor}
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand ${
+                  pickFloor === floor ? 'bg-brand text-white' : 'bg-surface text-ink'
+                }`}
+              >
+                {floor}
+              </button>
+            ))}
           </div>
+          {([
+            ['gate', s.catGate],
+            ['station', s.catStation],
+            ['ticket', s.catTicket],
+            ['lift', s.catLift],
+            ['stairs', s.catStairs],
+          ] as const).map(([category, heading]) => {
+            const items = stationData.landmarks.filter((item) => item.level === pickFloor && item.category === category);
+            if (!items.length) return null;
+            return (
+              <div key={category} className="mt-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{heading}</p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {items.map((item) => {
+                    const active = landmarkId === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => { setPickFloor(item.level); pickLocation(item.id); }}
+                        aria-pressed={active}
+                        className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand ${
+                          active ? 'border-brand bg-brand text-white' : 'border-edge bg-surface text-ink'
+                        }`}
+                      >
+                        <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${active ? 'bg-white' : lineColors[landmarkLine(item.id)] ?? 'bg-slate-400'}`} />
+                        {landmarkLabel(item.id, language)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </section>
 
         <div className="grid grid-cols-2 gap-3">
@@ -242,6 +286,8 @@ function App() {
           <>
             <MapViewer
               language={language}
+              station={station}
+              routeId={route.routeId}
               step={currentMapStep}
               activeStep={activeStep}
               totalSteps={totalSteps}
@@ -259,7 +305,7 @@ function App() {
               </div>
               <p className="mt-1 text-sm text-slate-600">{route.plainLanguageLocation}</p>
               {route.warning && (
-                <p className="mt-3 rounded-lg border border-pinkline/30 bg-pinkline/10 px-3 py-2 text-sm font-semibold text-ink">{route.warning}</p>
+                <p className="mt-3 rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm font-semibold text-ink">{route.warning}</p>
               )}
               {route.feederTip && (
                 <p className="mt-2 rounded-lg border border-aqua/30 bg-aqua/10 px-3 py-2 text-sm text-ink">{route.feederTip}</p>

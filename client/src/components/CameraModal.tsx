@@ -50,7 +50,7 @@ export default function CameraModal({ language, open, busy, onClose, onCapture }
           <input type="file" accept="image/*" capture="environment" onChange={handleFile} className="sr-only" disabled={busy} />
         </label>
         {busy && <p className="mt-3 text-sm font-semibold text-route-dark">{s.findingRoute}</p>}
-        {error && <p className="mt-3 text-sm font-semibold text-pinkline">{error}</p>}
+        {error && <p className="mt-3 text-sm font-semibold text-danger">{error}</p>}
         <button type="button" onClick={onClose} className="mt-4 w-full rounded-xl border border-edge bg-surface px-5 py-3 text-base font-semibold text-ink">
           {s.close}
         </button>

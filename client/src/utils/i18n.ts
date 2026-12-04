@@ -4,6 +4,7 @@ export interface Strings {
   subtitle: string;
   online: string;
   offline: string;
+  stationLabel: string;
   destinationLabel: string;
   languageLabel: string;
   languageEnglish: string;
@@ -11,7 +12,12 @@ export interface Strings {
   languageHindi: string;
   purpleLine: string;
   aquaLine: string;
-  pinkLine: string;
+  legendLabel: string;
+  catGate: string;
+  catStation: string;
+  catTicket: string;
+  catLift: string;
+  catStairs: string;
   liftFirst: string;
   liftFirstHint: string;
   inFront: string;
@@ -46,14 +52,20 @@ const en: Strings = {
   subtitle: 'Pune Metro Indoor Wayfinding',
   online: 'Online',
   offline: 'Offline',
-  destinationLabel: 'Where do you want to go?',
+  stationLabel: 'Station you are at',
+  destinationLabel: 'Where to go',
   languageLabel: 'Language',
   languageEnglish: 'English',
   languageMarathi: 'मराठी',
   languageHindi: 'हिन्दी',
   purpleLine: 'Purple',
   aquaLine: 'Aqua',
-  pinkLine: 'Pink',
+  legendLabel: 'Map legend',
+  catGate: 'Entry / Exit gates',
+  catStation: 'Stations — out of the train',
+  catTicket: 'Ticket counter & fare gates',
+  catLift: 'Lifts / elevators',
+  catStairs: 'Stairs & escalators',
   liftFirst: 'Lift-First Mode',
   liftFirstHint: 'Use lifts instead of stairs or escalators.',
   inFront: "What's in front of you?",
@@ -88,14 +100,20 @@ const mr: Strings = {
   subtitle: 'पुणे मेट्रो इनडोर मार्गदर्शन',
   online: 'ऑनलाइन',
   offline: 'ऑफलाइन',
-  destinationLabel: 'तुम्हाला कुठे जायचे आहे?',
+  stationLabel: 'तुम्ही कुठल्या स्टेशनला आहात',
+  destinationLabel: 'कुठे जायचे आहे',
   languageLabel: 'भाषा',
   languageEnglish: 'English',
   languageMarathi: 'मराठी',
   languageHindi: 'हिन्दी',
   purpleLine: 'पर्पल',
   aquaLine: 'अक्वा',
-  pinkLine: 'पिंक',
+  legendLabel: 'नकाशाची किली',
+  catGate: 'प्रवेश / बाहेर पडण्याचे गेट',
+  catStation: 'स्टेशन — ट्रेनमधून बाहेर',
+  catTicket: 'तिकीट काउंटर व टर्नस्टाइल',
+  catLift: 'लिफ्ट',
+  catStairs: 'पायऱ्या व एस्कॅलेटर',
   liftFirst: 'लिफ्ट-फर्स्ट मोड',
   liftFirstHint: 'पायऱ्या किंवा एस्कॅलेटरऐवजी लिफ्ट वापरा.',
   inFront: 'तुम्हासमोर काय आहे?',
@@ -130,14 +148,20 @@ const hi: Strings = {
   subtitle: 'पुणे मेट्रो इनडोर मार्गदर्शन',
   online: 'ऑनलाइन',
   offline: 'ऑफ़लाइन',
-  destinationLabel: 'आप कहाँ जाना चाहते हैं?',
+  stationLabel: 'आप किस स्टेशन पर हैं',
+  destinationLabel: 'कहाँ जाना है',
   languageLabel: 'भाषा',
   languageEnglish: 'English',
   languageMarathi: 'मराठी',
   languageHindi: 'हिन्दी',
   purpleLine: 'पर्पल',
   aquaLine: 'अक्वा',
-  pinkLine: 'पिंक',
+  legendLabel: 'नक्शे की कुंजी',
+  catGate: 'प्रवेश / निकासी गेट',
+  catStation: 'स्टेशन — ट्रेन से बाहर',
+  catTicket: 'टिकट काउंटर और टर्नस्टाइल',
+  catLift: 'लिफ्ट',
+  catStairs: 'सीढ़ियाँ और एस्केलेटर',
   liftFirst: 'लिफ्ट-फर्स्ट मोड',
   liftFirstHint: 'सीढ़ियों या एस्केलेटर के बजाय लिफ्ट का उपयोग करें।',
   inFront: 'आपके सामने क्या है?',

@@ -6,7 +6,7 @@ export default {
       colors: {
         brand: { DEFAULT: '#6D28D9', light: '#7C3AED', dark: '#5B21B6' },
         aqua: '#0891B2',
-        pinkline: '#DB2777',
+        danger: '#DB2777',
         surface: '#F8FAFC',
         card: '#FFFFFF',
         edge: '#E2E8F0',
